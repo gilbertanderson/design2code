@@ -2,7 +2,7 @@
 
 > Transform Figma designs into production-ready code: design tokens → multiple formats → React icons → Storybook stories
 
-**Read the write-up:** [I taught Claude Code to turn a Figma file into a design system](https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274) · **More of my work:** [gilbertanderson.com](https://gilbertanderson.com/)
+**Try it:** [gilbertanderson.com/design2code](https://gilbertanderson.com/design2code/) runs the theme converter in your browser · **Read the write-up:** [I taught Claude Code to turn a Figma file into a design system](https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274) · **More of my work:** [gilbertanderson.com](https://gilbertanderson.com/)
 
 ## Overview
 
