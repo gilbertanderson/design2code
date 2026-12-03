@@ -2,6 +2,8 @@
 
 > Transform Figma designs into production-ready code: design tokens → multiple formats → React icons → Storybook stories
 
+**Try it:** [gilbertanderson.com/design2code](https://gilbertanderson.com/design2code/) runs the theme converter in your browser · **Read the write-up:** [I taught Claude Code to turn a Figma file into a design system](https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274) · **More of my work:** [gilbertanderson.com](https://gilbertanderson.com/)
+
 ## Overview
 
 **design2code** is a superpower (collection of focused skills) that automates the design-to-code pipeline:
@@ -505,14 +507,14 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for technical details.
 
 ## License
 
-Part of Claude Code skills - see main repository for license.
+MIT. See [LICENSE](LICENSE).
 
 ## Support
 
 - **Documentation:** This README + the SKILL.md files in `skill/`
-- **Issues:** Report via Claude Code issue tracker
+- **Issues:** [Open an issue on this repository](https://github.com/gilbertanderson/design2code/issues)
 - **Examples:** See `examples/` directory
 
 ---
 
-**Built with Claude Code** | [GitHub](https://github.com/anthropics/claude-code)
+**Built with [Claude Code](https://github.com/anthropics/claude-code)** by [Gilbert Anderson](https://gilbertanderson.com/)
