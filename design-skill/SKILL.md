@@ -16,7 +16,7 @@ Run this like /grill-me, but short. The point is to find the few answers that ch
 **Then ask, in one round of up to 4 questions** (AskUserQuestion when available, recommended option first, plain text otherwise), only the ones still open, most important first:
 
 1. **What are we designing, and for whom?** The screen, flow or product and who uses it.
-2. **Platform and input.** Web, mobile, desktop app, or a game on PC (mouse and keyboard), console (gamepad, TV distance), mobile (touch) or several. For games, which engine if known (Unity, Unreal, Godot) and which other tools are in the pipeline (Figma, Blender, an AI assistant such as Aura).
+2. **Platform and input.** Web, mobile, desktop app, or a game on PC (mouse and keyboard), console (gamepad, TV distance), mobile (touch) or several. For games, which engine if known (Unity, Unreal, Godot) and which other tools are in the pipeline (Figma, Blender, an AI assistant such as Aura AI).
 3. **Stage.** Exploring the problem, structuring it (flows, wireframes), making it look final (mockups), checking it (critique), or getting it into code (handoff).
 4. **Deliverable and constraints.** What should exist at the end (persona set, flow diagram, wireframes, Figma file, critique write-up, tokens) and anything fixed: a class rubric, a deadline, an existing design system or brand, an art style.
 
@@ -51,7 +51,7 @@ Pick the tool by where the result needs to live, not by habit:
 - **Research, personas, critique write-ups, specs:** a doc.
 - **A quick sketch to explain an idea mid-conversation:** draw it inline.
 
-For game work, the tools split the job like this (details in [references/game-ui.md](references/game-ui.md), "Tools in the pipeline"): Figma for screens, flows and tokens; Blender for 3D-rendered icons, item portraits and in-world (diegetic) screens; the engine (Unity, Unreal, Godot) for the final UI and its feel; Aura or a similar in-engine assistant for building and wiring the screens once the design and tokens exist. Say which tool each deliverable belongs in, so nothing is designed in one place and rebuilt from scratch in another.
+For game work, the tools split the job like this (details in [references/game-ui.md](references/game-ui.md), "Tools in the pipeline"): Figma for screens, flows and tokens; Blender for 3D-rendered icons, item portraits and in-world (diegetic) screens; the engine (Unity, Unreal, Godot) for the final UI and its feel; Aura AI or a similar in-engine assistant for building and wiring the screens in Unity or Unreal once the design and tokens exist (for Godot, Aura only offers the Autopilot playtesting agent). Say which tool each deliverable belongs in, so nothing is designed in one place and rebuilt from scratch in another.
 
 Some habits that make the output better whichever tool is used:
 
