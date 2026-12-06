@@ -1,0 +1,182 @@
+[
+  {
+    "Name": "PrimaryMain",
+    "Color": {
+      "R": 0.807,
+      "G": 0.3663,
+      "B": 0.0467,
+      "A": 1
+    },
+    "Hex": "#E8A33D"
+  },
+  {
+    "Name": "PrimaryLight",
+    "Color": {
+      "R": 0.8879,
+      "G": 0.5395,
+      "B": 0.1946,
+      "A": 1
+    },
+    "Hex": "#F2C27A"
+  },
+  {
+    "Name": "PrimaryDark",
+    "Color": {
+      "R": 0.3916,
+      "G": 0.1559,
+      "B": 0.0091,
+      "A": 1
+    },
+    "Hex": "#A86E18"
+  },
+  {
+    "Name": "PrimaryContrast",
+    "Color": {
+      "R": 0.0103,
+      "G": 0.006,
+      "B": 0.0024,
+      "A": 1
+    },
+    "Hex": "#1A1208"
+  },
+  {
+    "Name": "BackgroundHud",
+    "Color": {
+      "R": 0.003,
+      "G": 0.0037,
+      "B": 0.0052,
+      "A": 0.72
+    },
+    "Hex": "#0A0C10B8"
+  },
+  {
+    "Name": "BackgroundPanel",
+    "Color": {
+      "R": 0.007,
+      "G": 0.0091,
+      "B": 0.0137,
+      "A": 1
+    },
+    "Hex": "#14181F"
+  },
+  {
+    "Name": "TextPrimary",
+    "Color": {
+      "R": 0.9131,
+      "G": 0.8796,
+      "B": 0.807,
+      "A": 1
+    },
+    "Hex": "#F5F1E8"
+  },
+  {
+    "Name": "TextSecondary",
+    "Color": {
+      "R": 0.4793,
+      "G": 0.4342,
+      "B": 0.3515,
+      "A": 1
+    },
+    "Hex": "#B8B0A0"
+  },
+  {
+    "Name": "TextDisabled",
+    "Color": {
+      "R": 0.147,
+      "G": 0.1329,
+      "B": 0.107,
+      "A": 1
+    },
+    "Hex": "#6B665C"
+  },
+  {
+    "Name": "StatusHealth",
+    "Color": {
+      "R": 0.6867,
+      "G": 0.0423,
+      "B": 0.0423,
+      "A": 1
+    },
+    "Hex": "#D83A3A"
+  },
+  {
+    "Name": "StatusStamina",
+    "Color": {
+      "R": 0.0497,
+      "G": 0.4621,
+      "B": 0.147,
+      "A": 1
+    },
+    "Hex": "#3FB56B"
+  },
+  {
+    "Name": "StatusMana",
+    "Color": {
+      "R": 0.0467,
+      "G": 0.1981,
+      "B": 0.807,
+      "A": 1
+    },
+    "Hex": "#3D7BE8"
+  },
+  {
+    "Name": "RarityCommon",
+    "Color": {
+      "R": 0.5841,
+      "G": 0.5841,
+      "B": 0.5841,
+      "A": 1
+    },
+    "Hex": "#C9C9C9"
+  },
+  {
+    "Name": "RarityUncommon",
+    "Color": {
+      "R": 0.0782,
+      "G": 0.521,
+      "B": 0.1022,
+      "A": 1
+    },
+    "Hex": "#4FBF5A"
+  },
+  {
+    "Name": "RarityRare",
+    "Color": {
+      "R": 0.0467,
+      "G": 0.2582,
+      "B": 0.8228,
+      "A": 1
+    },
+    "Hex": "#3D8BEA"
+  },
+  {
+    "Name": "RarityEpic",
+    "Color": {
+      "R": 0.3813,
+      "G": 0.0742,
+      "B": 0.7454,
+      "A": 1
+    },
+    "Hex": "#A64DE0"
+  },
+  {
+    "Name": "RarityLegendary",
+    "Color": {
+      "R": 0.8714,
+      "G": 0.2623,
+      "B": 0.0103,
+      "A": 1
+    },
+    "Hex": "#F08C1A"
+  },
+  {
+    "Name": "FocusRing",
+    "Color": {
+      "R": 1,
+      "G": 1,
+      "B": 1,
+      "A": 1
+    },
+    "Hex": "#FFFFFF"
+  }
+]

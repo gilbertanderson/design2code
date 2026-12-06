@@ -1,7 +1,7 @@
 ---
 name: figma-extract
-description: Extract design tokens (colors, typography, spacing) from Figma using Desktop MCP or REST API fallback
-tags: [figma, design-tokens, mcp, extraction]
+description: Extract design tokens (colors, typography, spacing, plus radius and game UI layout when present) from Figma using Desktop MCP or REST API fallback
+tags: [figma, design-tokens, mcp, extraction, game-ui]
 ---
 
 # Figma Extract - Design Token Extraction
@@ -59,7 +59,11 @@ export const spacing = {
   xs: '4px', sm: '8px', md: '16px', lg: '24px', xl: '32px',
 };
 
-export const theme = { colors, typography, spacing };
+// Only when the file defines them (see Step 4c). Common in game UI files.
+export const radius = { sm: '2px', md: '6px' };
+export const layout = { referenceWidth: 1920, referenceHeight: 1080, safeArea: { x: '96px', y: '54px' } };
+
+export const theme = { colors, typography, spacing, radius, layout };
 export default theme;
 ```
 
@@ -210,6 +214,17 @@ Only the first paint of a style is used, and only `SOLID` paints. Convert to hex
 
 **Import direction:** a theme JSON exported by the plugin (`{ palette, typography }`) can be fed back in with `/theme-convert --from-mui-json <file>`; it maps onto the same token shape.
 
+### Step 4c: Radius, layout and game UI tokens
+
+Game UI files (and many app files) carry a few tokens beyond colors, type and spacing. Capture them only when they exist; never add defaults.
+
+- **Radius:** FLOAT variables in a collection whose name contains `radius` or `corner` → `radius.<name>` as px strings.
+- **Safe area:** FLOAT variables named `Safe Area/X`, `Safe Area/Y` (or `Safe Area/Top|Right|Bottom|Left`), in any collection → `layout.safeArea.<x|y|top|...>` as px strings.
+- **Reference resolution:** if the URL's node (or its top-level frame) is a FRAME, record its width and height as `layout.referenceWidth` / `layout.referenceHeight` numbers. Game screens are designed at a fixed size such as 1920x1080 and the engine scales from it, so the engine generators need this. Skip it for component pages or frames that are clearly not screens (for example a 24x24 icon).
+- **Game color groups** (`Rarity/*`, `Status/*`, `Focus/*`, `Background/HUD`, ...) need no special handling: they are ordinary color groups and land in `colors.<group>` like any other. See the naming table in [../game-targets.md](../game-targets.md).
+
+Motion tokens (durations, easing) are out of scope for now; mention them in the report if the file has them, so the user knows they were seen and not exported.
+
 ### Step 5: Generate TypeScript Theme
 
 Create type-safe TypeScript file:
@@ -225,8 +240,8 @@ export const colors = ${JSON.stringify(tokens.colors, null, 2)};
 export const typography = ${JSON.stringify(tokens.typography, null, 2)};
 
 export const spacing = ${JSON.stringify(tokens.spacing, null, 2)};
-
-export const theme = { colors, typography, spacing };
+${tokens.radius ? `\nexport const radius = ${JSON.stringify(tokens.radius, null, 2)};\n` : ''}${tokens.layout ? `\nexport const layout = ${JSON.stringify(tokens.layout, null, 2)};\n` : ''}
+export const theme = { colors, typography, spacing${tokens.radius ? ', radius' : ''}${tokens.layout ? ', layout' : ''} };
 export default theme;
 `;
 

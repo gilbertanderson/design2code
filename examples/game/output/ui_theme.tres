@@ -1,0 +1,33 @@
+[gd_resource type="Theme" format=3]
+
+[resource]
+default_font_size = 18
+Tokens/colors/primary_main = Color(0.9098, 0.6392, 0.2392, 1)
+Tokens/colors/primary_light = Color(0.949, 0.7608, 0.4784, 1)
+Tokens/colors/primary_dark = Color(0.6588, 0.4314, 0.0941, 1)
+Tokens/colors/primary_contrast = Color(0.102, 0.0706, 0.0314, 1)
+Tokens/colors/background_hud = Color(0.0392, 0.0471, 0.0627, 0.72)
+Tokens/colors/background_panel = Color(0.0784, 0.0941, 0.1216, 1)
+Tokens/colors/text_primary = Color(0.9608, 0.9451, 0.9098, 1)
+Tokens/colors/text_secondary = Color(0.7216, 0.6902, 0.6275, 1)
+Tokens/colors/text_disabled = Color(0.4196, 0.4, 0.3608, 1)
+Tokens/colors/status_health = Color(0.8471, 0.2275, 0.2275, 1)
+Tokens/colors/status_stamina = Color(0.2471, 0.7098, 0.4196, 1)
+Tokens/colors/status_mana = Color(0.2392, 0.4824, 0.9098, 1)
+Tokens/colors/rarity_common = Color(0.7882, 0.7882, 0.7882, 1)
+Tokens/colors/rarity_uncommon = Color(0.3098, 0.749, 0.3529, 1)
+Tokens/colors/rarity_rare = Color(0.2392, 0.5451, 0.9176, 1)
+Tokens/colors/rarity_epic = Color(0.651, 0.302, 0.8784, 1)
+Tokens/colors/rarity_legendary = Color(0.9412, 0.549, 0.102, 1)
+Tokens/colors/focus_ring = Color(1, 1, 1, 1)
+Tokens/constants/spacing_xs = 4
+Tokens/constants/spacing_sm = 8
+Tokens/constants/spacing_md = 16
+Tokens/constants/spacing_lg = 24
+Tokens/constants/radius_sm = 2
+Tokens/constants/radius_md = 6
+Tokens/constants/safe_area_x = 96
+Tokens/constants/safe_area_y = 54
+Tokens/font_sizes/h1 = 48
+Tokens/font_sizes/body1 = 18
+Tokens/font_sizes/caption = 14

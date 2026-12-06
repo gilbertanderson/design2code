@@ -1,0 +1,34 @@
+[
+  {
+    "Name": "SpacingXs",
+    "Value": 4
+  },
+  {
+    "Name": "SpacingSm",
+    "Value": 8
+  },
+  {
+    "Name": "SpacingMd",
+    "Value": 16
+  },
+  {
+    "Name": "SpacingLg",
+    "Value": 24
+  },
+  {
+    "Name": "RadiusSm",
+    "Value": 2
+  },
+  {
+    "Name": "RadiusMd",
+    "Value": 6
+  },
+  {
+    "Name": "SafeAreaX",
+    "Value": 96
+  },
+  {
+    "Name": "SafeAreaY",
+    "Value": 54
+  }
+]

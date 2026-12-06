@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "H1",
+    "Size": 36,
+    "Weight": 700,
+    "LetterSpacing": 20,
+    "FontFamily": "Cinzel"
+  },
+  {
+    "Name": "Body1",
+    "Size": 13.5,
+    "Weight": 400,
+    "LetterSpacing": 0,
+    "FontFamily": "Inter"
+  },
+  {
+    "Name": "Caption",
+    "Size": 10.5,
+    "Weight": 500,
+    "LetterSpacing": 29,
+    "FontFamily": "Inter"
+  }
+]

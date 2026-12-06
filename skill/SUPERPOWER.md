@@ -1,8 +1,8 @@
 ---
 name: design2code
 type: superpower
-description: Design-to-code pipeline - Extract design tokens from Figma, generate multiple output formats, create React icons, and build Storybook stories
-tags: [figma, design-tokens, react, storybook, mui, tailwind]
+description: Design-to-code pipeline - Extract design tokens from Figma, generate web or game engine output formats, create icons, and build Storybook stories
+tags: [figma, design-tokens, react, storybook, mui, tailwind, unity, unreal, godot, game-ui]
 ---
 
 # Design2Code - Design-to-Code Pipeline
@@ -36,6 +36,11 @@ This superpower orchestrates 4 focused sub-skills to transform Figma designs int
 
 # With API token fallback
 /design2code <figma-url> --api-token <TOKEN>
+
+# Game UI (target auto-detected from a Unity/Unreal/Godot project folder, or set it)
+/design2code <figma-url> --target unity
+/design2code <figma-url> --target unreal --umg-dpi 72
+/design2code <figma-url> --target godot --icon-format svg
 ```
 
 ## What It Does
@@ -87,11 +92,40 @@ Caveats of the plugin (a hackathon prototype): typography import only updates te
 - `--no-stories` (optional): Skip Storybook story generation
 - `--validate` (optional): Run Storybook MCP validation
 - `--api-token <TOKEN>` (optional): Figma API token for REST fallback
-- `--output <dir>` (optional): Output directory (default: current dir)
+- `--output <dir>` (optional): Output directory (default: current dir, or the engine folder from game-targets.md)
+- `--target <web|unity|unreal|godot>` (optional): platform. Auto-detected from the project folder when absent; `web` keeps the original behaviour
+- `--icon-format <svg|png|react>` (optional): override the icon output picked by the target
+- `--umg-dpi <96|72>` (optional, Unreal): UMG Font Resolution of the project (default 96)
+- `--namespace <name>` (optional, Unity): C# namespace for UITokens.cs
+
+## Game UI targets
+
+For Unity, Unreal and Godot projects the pipeline is the same shape, with engine outputs:
+
+```
+Figma File
+    ↓
+[figma-extract] → theme.ts (+ radius, layout.referenceWidth/Height, layout.safeArea)
+    ↓
+    ├─→ [theme-convert --target <engine>] → scripts/engine-tokens.mjs → GameTheme.uss / UITokens.cs / DT_UI*.json / ui_theme.tres
+    ├─→ [figma-icons --target svg|png] → icons + icons.manifest.json
+    └─→ (theme-stories skipped: preview in the engine)
+```
+
+Read [game-targets.md](./game-targets.md) before running a game target. It covers target detection, default formats and folders, the per-engine conversions (sRGB to linear for Unreal, UMG font DPI, USS limits) and the naming conventions for game UI files.
 
 ## Instructions for Claude
 
 When a user invokes this superpower:
+
+### Step 0: Pick the Target
+
+Use `--target` if given. Otherwise detect it from the working directory as described in [game-targets.md](./game-targets.md) ("Picking the target"); `web` is the fallback and runs the pipeline exactly as below. For an engine target:
+
+- pass `--target <engine>` (and `--umg-dpi`, `--namespace`) to `theme-convert`;
+- pass `--target svg|png` to `figma-icons` (from `--icon-format`, else the engine default in game-targets.md);
+- skip `theme-stories` unless the user asked for stories;
+- in the summary, replace the React/Storybook next steps with the engine setup steps from game-targets.md and every note the engine script printed.
 
 ### Step 1: Parse Arguments
 
