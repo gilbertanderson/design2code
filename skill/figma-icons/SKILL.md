@@ -6,7 +6,7 @@ tags: [figma, icons, react, svg, components]
 
 # Figma Icons - Icon Extraction
 
-Extract icon assets from Figma and generate React icon components.
+Extract icon assets from Figma and generate React icon components, or plain SVG/PNG files for game engines.
 
 ## Usage
 
@@ -14,6 +14,8 @@ Extract icon assets from Figma and generate React icon components.
 /figma-icons <figma-url>
 /figma-icons <figma-url> --api-token <TOKEN>
 /figma-icons <figma-url> --output icons/
+/figma-icons <figma-url> --target png --scales 1,2 --output Assets/UI/Icons/
+/figma-icons <figma-url> --target svg --output ui/icons/
 ```
 
 ## What It Does
@@ -29,6 +31,8 @@ Extract icon assets from Figma and generate React icon components.
 - `figma-url` (required): Figma URL pointing to icon frame/page
 - `--api-token <TOKEN>` (optional): Figma API token for REST fallback
 - `--output <dir>` (optional): Output directory (default: icons/)
+- `--target <react|svg|png>` (optional): `react` (default) writes `.tsx` components; `svg` and `png` write plain asset files for game engines. The design2code orchestrator sets this from its `--target` (see [../game-targets.md](../game-targets.md), "Icons for engines").
+- `--scales <list>` (optional, png only): export scales, default `1,2`
 
 ## Output
 
@@ -200,6 +204,23 @@ export const ${componentName}: React.FC<IconProps> = ({
 `;
 }
 ```
+
+### Step 4b: Engine targets (`--target svg` or `png`)
+
+Skip Steps 4, 5 and the `.tsx` part of Step 6. Instead:
+
+- **svg:** write the SVG markup from Step 3 as `<kebab-name>.svg`. Keep the original `viewBox`, colours and stroke widths (no `currentColor` swap, since engines do not inherit text colour into SVGs), remove `id` attributes Figma adds, and keep it free of `<script>`, `<foreignObject>` and external `href`s.
+- **png:** export each icon node as PNG at every requested scale. With the Figma MCP, use `get_screenshot` on the node (or `download_assets` where available); with the REST API, `GET /v1/images/:fileKey?ids=<ids>&format=png&scale=<n>` and download the returned URLs. Name files `<kebab-name>.png` for scale 1 and `<kebab-name>@2x.png` for scale 2, and so on. Never upscale a 1x bitmap to make 2x; export each scale from Figma.
+- Write `icons.manifest.json` next to the files:
+
+```json
+[
+  { "name": "close", "file": "close.png", "width": 24, "height": 24, "scale": 1 },
+  { "name": "close", "file": "close@2x.png", "width": 48, "height": 48, "scale": 2 }
+]
+```
+
+Width and height are the real pixel size of each file. Then go to Step 7 and report the engine import step from [../game-targets.md](../game-targets.md) (for example, Unity needs the Vector Graphics package for SVG).
 
 ### Step 5: Create Barrel Export
 

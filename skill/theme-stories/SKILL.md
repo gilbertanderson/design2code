@@ -25,6 +25,8 @@ Generate Storybook stories showcasing design tokens and components.
 4. Optionally validates via Storybook MCP
 5. Compatible with Storybook v7+
 
+**Game engine targets:** Storybook previews web components, so the design2code orchestrator skips this skill when `--target` is `unity`, `unreal` or `godot`; the tokens are checked inside the engine instead. If a game team also runs a web tool (launcher, companion site, admin panel) from the same tokens, run this skill on that `theme.ts` as usual.
+
 ## Parameters
 
 - `theme-file` (required): Path to theme.ts

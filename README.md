@@ -1,6 +1,6 @@
 # Design2Code Superpower
 
-> Transform Figma designs into production-ready code: design tokens → multiple formats → React icons → Storybook stories
+> Transform Figma designs into production-ready code: design tokens → multiple formats → React icons → Storybook stories, or straight into Unity, Unreal and Godot game UI
 
 **Try it:** [gilbertanderson.com/design2code](https://gilbertanderson.com/design2code/) runs the theme converter in your browser · **Read the write-up:** [I taught Claude Code to turn a Figma file into a design system](https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274) · **More of my work:** [gilbertanderson.com](https://gilbertanderson.com/)
 
@@ -17,6 +17,7 @@ Figma File → Design Tokens → Multi-Format Output → React Icons → Storybo
 - Framework-specific themes (MUI, Tailwind, SCSS, CSS, styled-components)
 - React icon components with proper props and accessibility
 - Storybook stories showcasing your design system
+- **For games:** Unity UI Toolkit stylesheets and C# constants, Unreal DataTables, a Godot Theme, and engine-ready SVG/PNG icons
 
 ## Quick Start
 
@@ -29,6 +30,9 @@ Figma File → Design Tokens → Multi-Format Output → React Icons → Storybo
 
 # Skip optional features
 /design2code https://figma.com/file/... --no-icons --no-stories
+
+# Game UI (run from the game project folder, or pass --target)
+/design2code https://figma.com/file/... --target unity
 ```
 
 ## Installation
@@ -59,18 +63,22 @@ design2code/
 ├── skill/                  # the skill: copy this folder into ~/.claude/skills/design2code
 │   ├── SKILL.md            # entry point for /design2code
 │   ├── SUPERPOWER.md       # full pipeline instructions
+│   ├── game-targets.md     # Unity / Unreal / Godot reference
+│   ├── scripts/engine-tokens.mjs  # tokens → engine files (no dependencies)
 │   ├── figma-extract/SKILL.md
 │   ├── theme-convert/SKILL.md
 │   ├── figma-icons/SKILL.md
 │   └── theme-stories/SKILL.md
 └── examples/
-    └── mui-plugin/         # fixtures from the MUI Figma plugin
+    ├── mui-plugin/         # fixtures from the MUI Figma plugin
+    └── game/               # game UI token fixture + generated engine files
 ```
 
 **Prerequisites:**
 - **Figma Desktop MCP** (preferred) OR Figma API token
 - Node.js 16+ (for TypeScript validation)
 - Optional: Storybook 7+ (for story viewing)
+- For game targets: Unity 2021.2+ (UI Toolkit runtime) or 6, Unreal Engine 5, or Godot 4
 
 **Figma Desktop MCP Setup:**
 1. Install Figma Desktop app
@@ -127,6 +135,7 @@ Runs complete pipeline:
 - `scss` - Sass variables (theme.scss)
 - `css` - CSS custom properties (theme.css)
 - `styled` - styled-components (theme.styled.ts)
+- `unity-uss`, `unity-cs`, `unreal`, `godot`, `all-engines` - game engine formats (see [Game UI](#game-ui-unity-unreal-godot))
 
 ### Optional Features
 
@@ -164,6 +173,32 @@ Use when:
 - Figma Desktop MCP unavailable
 - Working in headless environment
 - Desktop app not installed
+
+## Game UI (Unity, Unreal, Godot)
+
+Game UI designers mostly work in Figma too, but the result has to be rebuilt inside an engine, with its own units, color spaces and font rules. With `--target`, design2code takes the same Figma tokens there.
+
+```bash
+/design2code <figma-url> --target unity     # GameTheme.uss + GameTheme.tss + UITokens.cs, PNG icons
+/design2code <figma-url> --target unreal    # UITokenRows.h + DT_UIColors/Typography/Sizes.json, PNG icons
+/design2code <figma-url> --target godot     # ui_theme.tres, SVG icons
+```
+
+The target is auto-detected when you run from a Unity, Unreal or Godot project folder. Engine files come from `skill/scripts/engine-tokens.mjs`, which does the conversions in code instead of by hand:
+
+- **Unity:** every token as a USS custom property (`var(--color-rarity-epic)`), a `.text-<variant>` class per type style, a TSS theme for PanelSettings, and the same values as `Color32`/`float` constants for uGUI.
+- **Unreal:** row structs plus DataTable JSON. Colors are converted from Figma's sRGB to linear `FLinearColor`, font sizes are adjusted for the project's UMG Font Resolution (`--umg-dpi 96|72`), and letter spacing is converted to 1/1000 em.
+- **Godot 4:** a Theme resource with every token on a `Tokens` theme type, read with `get_theme_color("rarity_epic", "Tokens")`.
+- **Icons:** plain `.svg`, or `.png` at 1x/2x exported from Figma, plus `icons.manifest.json` for atlases.
+- **Game tokens:** corner radius, safe-area margins and the reference resolution (the Figma frame size the engine scales from) are picked up when the file defines them. Color groups such as `Rarity/*`, `Status/*` and `Focus/Ring` come through as ordinary groups.
+
+Whatever an engine cannot take (USS has no line height, fonts must be imported as assets, and so on) is listed in the run report rather than guessed. You can try the converter without Figma:
+
+```bash
+node skill/scripts/engine-tokens.mjs examples/game/tokens.json --format all --out /tmp/engine-out
+```
+
+Setup steps per engine and the suggested Figma naming for game UI files are in [skill/game-targets.md](skill/game-targets.md).
 
 ## MUI Figma Plugin Support
 

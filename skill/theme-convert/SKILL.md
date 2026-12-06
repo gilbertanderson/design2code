@@ -1,12 +1,12 @@
 ---
 name: theme-convert
-description: Convert theme.ts to multiple output formats (MUI, Tailwind, SCSS, CSS, styled-components)
-tags: [design-tokens, conversion, mui, tailwind, scss, css]
+description: Convert theme.ts to multiple output formats (MUI, Tailwind, SCSS, CSS, styled-components) and game engine UI formats (Unity USS/C#, Unreal DataTables, Godot Theme)
+tags: [design-tokens, conversion, mui, tailwind, scss, css, unity, unreal, godot, game-ui]
 ---
 
 # Theme Convert - Format Conversion
 
-Convert `theme.ts` design tokens to multiple framework-specific formats.
+Convert `theme.ts` design tokens to multiple framework-specific formats, for web apps or game engines.
 
 ## Usage
 
@@ -15,6 +15,8 @@ Convert `theme.ts` design tokens to multiple framework-specific formats.
 /theme-convert theme.ts --format mui
 /theme-convert theme.ts --format mui,tailwind,scss
 /theme-convert theme.ts --format all
+/theme-convert theme.ts --target unity
+/theme-convert theme.ts --format unreal --umg-dpi 72
 ```
 
 ## What It Does
@@ -34,7 +36,17 @@ Convert `theme.ts` design tokens to multiple framework-specific formats.
   - `scss` - Sass variables (theme.scss)
   - `css` - CSS custom properties (theme.css)
   - `styled` - styled-components (theme.styled.ts)
-  - `all` - Generate all formats
+  - `all` - Generate all web formats
+  - Game engine formats (see [../game-targets.md](../game-targets.md)):
+  - `unity-uss` - Unity UI Toolkit (GameTheme.uss + GameTheme.tss)
+  - `unity-cs` - Unity C# constants for uGUI and runtime code (UITokens.cs)
+  - `unreal` - Unreal row structs + DataTable JSON (UITokenRows.h, DT_UIColors.json, DT_UITypography.json, DT_UISizes.json)
+  - `godot` - Godot 4 Theme resource (ui_theme.tres)
+  - `all-engines` - every game engine format
+- `--target <web|unity|unreal|godot>` (optional): pick the default formats for that platform when `--format` is absent
+- `--umg-dpi <96|72>` (optional, Unreal): the project's UMG Font Resolution (default 96)
+- `--namespace <name>` (optional, Unity C#): namespace for UITokens.cs (default GameUI)
+- `--output <dir>` (optional): output directory
 
 ## Output
 
@@ -46,6 +58,9 @@ Generates format files based on selection:
 - **SCSS:** `theme.scss`
 - **CSS:** `theme.css`
 - **styled-components:** `theme.styled.ts`
+- **Unity:** `GameTheme.uss`, `GameTheme.tss`, `UITokens.cs`
+- **Unreal:** `UITokenRows.h`, `DT_UIColors.json`, `DT_UITypography.json`, `DT_UISizes.json`
+- **Godot:** `ui_theme.tres`
 
 ## Instructions for Claude
 
@@ -72,7 +87,9 @@ if (!tokens.colors) {
 
 ### Step 2: Auto-Detect Formats
 
-If no --format flag provided, check package.json:
+If `--target` is set, or no `--format` is given and the folder is a game project, use the engine defaults from [../game-targets.md](../game-targets.md) ("Picking the target"): Unity → `unity-uss,unity-cs`, Unreal → `unreal`, Godot → `godot`, and skip the package.json check below.
+
+Otherwise, if no --format flag provided, check package.json:
 
 ```typescript
 let formats = [];
@@ -95,6 +112,9 @@ if (hasFormatFlag) {
 
 if (formats.includes('all')) {
   formats = ['mui', 'mui-plugin', 'tailwind', 'scss', 'css', 'styled'];
+}
+if (formats.includes('all-engines')) {
+  formats = formats.filter(f => f !== 'all-engines').concat(['unity-uss', 'unity-cs', 'unreal', 'godot']);
 }
 ```
 
@@ -123,6 +143,17 @@ const failed = results.filter(r => r.status === 'rejected');
 ```
 
 ### Step 4: Format Generators
+
+**Game engine formats** (`unity-uss`, `unity-cs`, `unreal`, `godot`) are not written by hand. Run the bundled script, which does the unit and color-space conversions deterministically:
+
+```bash
+npx tsx -e "import('./theme.ts').then(m => console.log(JSON.stringify(m.theme ?? m.default)))" > tokens.json
+node <this skill's parent folder>/scripts/engine-tokens.mjs tokens.json --format unity-uss,unity-cs --out <dir> [--umg-dpi 72] [--namespace Game.UI]
+```
+
+It writes the files and prints `{ results, notes }`. Report every note to the user (dropped line heights, fonts that need assets, the UMG DPI assumption, reference resolution settings). Never patch the output by hand to hide a note. Engine details and setup steps: [../game-targets.md](../game-targets.md).
+
+The web generators below run as before.
 
 #### MUI Generator
 
@@ -386,6 +417,8 @@ for (const result of succeeded) {
   }
 }
 ```
+
+Engine formats are already written by the script in Step 4; only list them here.
 
 ### Step 6: Report Results
 
