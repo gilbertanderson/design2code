@@ -16,7 +16,7 @@ Run this like /grill-me, but short. The point is to find the few answers that ch
 **Then ask, in one round of up to 4 questions** (AskUserQuestion when available, recommended option first, plain text otherwise), only the ones still open, most important first:
 
 1. **What are we designing, and for whom?** The screen, flow or product and who uses it.
-2. **Platform and input.** Web, mobile, desktop app, or a game on PC (mouse and keyboard), console (gamepad, TV distance), mobile (touch) or several. For games, which engine if known: Unity, Unreal, Godot.
+2. **Platform and input.** Web, mobile, desktop app, or a game on PC (mouse and keyboard), console (gamepad, TV distance), mobile (touch) or several. For games, which engine if known (Unity, Unreal, Godot) and which other tools are in the pipeline (Figma, Blender, an AI assistant such as Aura).
 3. **Stage.** Exploring the problem, structuring it (flows, wireframes), making it look final (mockups), checking it (critique), or getting it into code (handoff).
 4. **Deliverable and constraints.** What should exist at the end (persona set, flow diagram, wireframes, Figma file, critique write-up, tokens) and anything fixed: a class rubric, a deadline, an existing design system or brand, an art style.
 
@@ -51,6 +51,8 @@ Pick the tool by where the result needs to live, not by habit:
 - **Research, personas, critique write-ups, specs:** a doc.
 - **A quick sketch to explain an idea mid-conversation:** draw it inline.
 
+For game work, the tools split the job like this (details in [references/game-ui.md](references/game-ui.md), "Tools in the pipeline"): Figma for screens, flows and tokens; Blender for 3D-rendered icons, item portraits and in-world (diegetic) screens; the engine (Unity, Unreal, Godot) for the final UI and its feel; Aura or a similar in-engine assistant for building and wiring the screens once the design and tokens exist. Say which tool each deliverable belongs in, so nothing is designed in one place and rebuilt from scratch in another.
+
 Some habits that make the output better whichever tool is used:
 
 - Show the real content and the hard cases (a 30-character item name, an empty inventory, a disconnected controller, an error state), not just the happy path, since those are where designs break.
@@ -65,6 +67,7 @@ When the design is approved and the user wants code, hand off to the design2code
 1. Check the Figma file has variables or styles named as tokens (see above). If it does not, offer to set them up first, because design2code only exports what the file defines and never invents values.
 2. Tell the user the command that fits: `/design2code <figma-url>` for web (MUI, Tailwind, CSS and more), or `/design2code <figma-url> --target unity|unreal|godot` for games. Run it directly if the design2code skill is available in the session.
 3. Carry over anything the tokens cannot: interaction notes, animation timing, focus order, input glyph rules. Put them in a short handoff spec (a doc) next to the generated files.
+4. If the user builds the engine side with Aura or another in-engine assistant, make the handoff spec self-contained: the engine and version, the generated token files and where they live, the screen list with states, focus order and input glyphs, and the reference resolution. An assistant inside the engine cannot see the Figma file, so whatever is not written down will be guessed.
 
 ## Style
 

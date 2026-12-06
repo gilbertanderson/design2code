@@ -57,7 +57,7 @@ The four sub-skills (`figma-extract`, `theme-convert`, `figma-icons`, `theme-sto
 
 ### Companion skill: /design
 
-`design-skill/` is a separate skill for the design work that comes before the code. It opens with a short /goal interview (what you are designing, platform and input, stage, deliverable), then helps with research and personas, user flows and wireframes, mockups and critique, for games as well as apps and websites. When the design is approved it hands off to `/design2code`, and it sets up Figma token names that design2code exports without hand work.
+`design-skill/` is a separate skill for the design work that comes before the code. It opens with a short /goal interview (what you are designing, platform and input, stage, deliverable), then helps with research and personas, user flows and wireframes, mockups and critique, for games as well as apps and websites. When the design is approved it hands off to `/design2code`, and it sets up Figma token names that design2code exports without hand work, and for games it covers how Figma, Blender, the engine and an assistant like Aura divide the work.
 
 ```bash
 cp -r design2code/design-skill ~/.claude/skills/design
@@ -216,6 +216,8 @@ node skill/scripts/engine-tokens.mjs examples/game/tokens.json --format all --ou
 ```
 
 Setup steps per engine and the suggested Figma naming for game UI files are in [skill/game-targets.md](skill/game-targets.md).
+
+**Works with the rest of a game pipeline.** Figma is the source of the tokens. Blender renders can supply 3D icons and item portraits (export transparent PNGs at 1x and 2x and name them like the Figma icons). Unity, Unreal and Godot receive the generated files, and an in-engine assistant such as Aura can build the screens from them. The companion `/design` skill writes the handoff spec that assistant needs: engine and version, token file locations, screens with every state, gamepad focus order and the reference resolution.
 
 ## MUI Figma Plugin Support
 

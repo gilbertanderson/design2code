@@ -11,6 +11,7 @@ Read this for any screen a player sees: HUD, main and pause menus, inventory, sh
 6. Accessibility
 7. Screens checklist
 8. Figma setup and naming for handoff
+9. Tools in the pipeline
 
 ## 1. Types of game UI
 
@@ -87,3 +88,21 @@ Set the file up so `/design2code --target <engine>` can export it without hand w
 - Text styles named `Typography/H1` and so on, with px sizes.
 - FLOAT variables for spacing (`Spacing/md`), radius (`Radius/md`) and safe area (`Safe Area/X`, `Safe Area/Y`).
 - Icons as components on one page, one per icon, at their base size.
+
+## 9. Tools in the pipeline
+
+Decide early which tool owns which deliverable. The usual failure is designing something in one tool that has to be rebuilt by hand in another.
+
+| Tool | Best used for | Hands off as |
+| --- | --- | --- |
+| Figma | Flows, wireframes, screens at the reference resolution, tokens (colors, type, spacing, radius, safe area), icon components | `/design2code <figma-url> --target <engine>`: engine theme files, SVG or PNG icons, `icons.manifest.json` |
+| Blender | 3D-rendered icons and item portraits, in-world (diegetic) screens and props, baked textures for panels | PNG renders at 1x and 2x with a transparent background, or glTF/FBX meshes for the engine's importer |
+| Unity, Unreal, Godot | The final UI: layout, focus and gamepad navigation, animation and juice, scaling, performance | The shipped project |
+| Aura or a similar in-engine assistant | Building and wiring screens inside the engine once the design and tokens exist | A self-contained handoff spec (see below) |
+
+Notes that save rework:
+
+- **Blender icons and portraits.** Fix the camera angle, lighting and framing once and reuse them, so a full set of icons looks like one family. Render at the largest size needed and export a transparent PNG per item; keep a naming scheme that matches the icon names in Figma (`sword-iron`, not `Render_017`). Put the PNGs in the same folder layout design2code's `icons.manifest.json` expects, so the engine can build one atlas from both sources. Render at 2x and let the engine downscale, never upscale a small render.
+- **Diegetic UI from Blender.** A screen on a prop is a texture plus a mesh. Design the screen in Figma at its own pixel size, render it in-engine to a texture, and treat the Blender model only as the surface it sits on. Check readability at the distance the player actually views it.
+- **Engine settings are part of the design.** Record the reference resolution, the scaling mode and the safe area in the spec, since the same screen looks different under different scaling.
+- **Working with Aura.** Give it the engine and version, the generated token files and where they are in the project, the screen list with every state, the gamepad focus order and the input glyph rules. Ask it to build one screen first, check that screen at the reference resolution and with a gamepad, then continue. Review what it builds against the Figma design; an assistant that can only see the engine will approximate anything that is not specified.
