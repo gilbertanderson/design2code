@@ -55,11 +55,28 @@ After copying, `~/.claude/skills/design2code/SKILL.md` should exist, and `/desig
 
 The four sub-skills (`figma-extract`, `theme-convert`, `figma-icons`, `theme-stories`) are inside `skill/` and are used by `/design2code`. They are not available as their own slash commands. To run one by itself, copy its folder from `skill/` into the skills folder as well, for example `skill/figma-extract` into `~/.claude/skills/figma-extract`.
 
+### Companion skill: /design
+
+`design-skill/` is a separate skill for the design work that comes before the code. It opens with a short /goal interview (what you are designing, platform and input, stage, deliverable), then helps with research and personas, user flows and wireframes, mockups and critique, for games as well as apps and websites. When the design is approved it hands off to `/design2code`, and it sets up Figma token names that design2code exports without hand work.
+
+```bash
+cp -r design2code/design-skill ~/.claude/skills/design
+```
+
+```powershell
+Copy-Item -Recurse design2code\design-skill "$env:USERPROFILE\.claude\skills\design"
+```
+
+On claude.ai, zip the `design-skill` folder and upload it as a skill.
+
 **Repository layout**
 
 ```
 design2code/
 ├── README.md
+├── design-skill/           # companion /design skill: copy into ~/.claude/skills/design
+│   ├── SKILL.md
+│   └── references/         # game-ui, app-web-ui, ux-process, critique
 ├── skill/                  # the skill: copy this folder into ~/.claude/skills/design2code
 │   ├── SKILL.md            # entry point for /design2code
 │   ├── SUPERPOWER.md       # full pipeline instructions
